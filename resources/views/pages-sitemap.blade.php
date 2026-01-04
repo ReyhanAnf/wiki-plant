@@ -24,7 +24,7 @@
                                 <li>
                                     <ul class="director">
                                         <li>
-                                            <a href="javascript:void(0);" class="fw-semibold"><span>Kenali Tanaman
+                                            <a href="javascript:void(0);" class="fw-semibold"><span>WikiPlant
                                                     Admin</span></a>
                                             <ul class="subdirector">
                                                 <li><a href="javascript:void(0);" class="fw-semibold"><span>Contact
@@ -346,7 +346,7 @@
                             <div class="verti-sitemap">
                                 <ul class="list-unstyled mb-0">
                                     <li class="p-0 parent-title"><a href="javascript: void(0);"
-                                            class="fw-medium fs-14">Kenali Tanaman</a></li>
+                                            class="fw-medium fs-14">WikiPlant</a></li>
                                     <li>
                                         <div class="first-list">
                                             <div class="list-wrap">

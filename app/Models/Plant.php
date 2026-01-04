@@ -32,4 +32,28 @@ class Plant extends Model
         return $this->hasOne(ArTarget::class);
     }
 
+    public function careInstructions()
+    {
+        return $this->hasMany(CareInstruction::class);
     }
+
+    public function getDifficultyAttribute()
+    {
+        if ($this->careInstructions->isEmpty()) {
+            return 'Unknown';
+        }
+
+        $avgDifficulty = $this->careInstructions->map(function ($instruction) {
+            return match ($instruction->difficulty) {
+                'Easy' => 1,
+                'Medium' => 2,
+                'Hard' => 3,
+                default => 1,
+            };
+        })->avg();
+
+        if ($avgDifficulty <= 1.5) return 'Low Maintenance';
+        if ($avgDifficulty <= 2.5) return 'Medium';
+        return 'Expert Only';
+    }
+}

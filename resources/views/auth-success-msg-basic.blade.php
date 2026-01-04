@@ -71,7 +71,7 @@
                         <div class="text-center">
                             <script>
                                 document.write(new Date().getFullYear())
-                            </script> Kenali Tanaman. Crafted with <i
+                            </script> WikiPlant. Crafted with <i
                                     class="mdi mdi-heart text-danger"></i> by Themesbrand</p>
                         </div>
                     </div>

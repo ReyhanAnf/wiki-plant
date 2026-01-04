@@ -1,5 +1,5 @@
 /*
-Template Name: Kenali Tanaman - Admin & Dashboard Template
+Template Name: WikiPlant - Admin & Dashboard Template
 Author: Themesbrand
 Website: https://Themesbrand.com/
 Contact: Themesbrand@gmail.com
@@ -208,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         {
             id: 456,
-            title: 'Kenali Tanaman Project Discussion with Team',
+            title: 'WikiPlant Project Discussion with Team',
             start: new Date(y, m, d + 23, 20, 0),
             end: new Date(y, m, d + 24, 16, 0),
             allDay: true,

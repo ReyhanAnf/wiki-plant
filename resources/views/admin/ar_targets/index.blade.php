@@ -13,7 +13,8 @@
                         <i class="ri-add-line align-middle me-1"></i> Tambah Target Baru
                     </a>
                 </div>
-            </div><!-- end card header -->
+            </div>
+
 
             <div class="card-body">
                 @if(session('success'))
@@ -23,72 +24,93 @@
                     </div>
                 @endif
 
-                <div class="table-responsive">
-                    <table class="table table-centered table-hover align-middle table-nowrap mb-0">
-                        <thead class="text-muted table-light">
-                            <tr>
-                                <th scope="col">Image</th>
-                                <th scope="col">Title</th>
-                                <th scope="col">Connected Plant</th>
-                                <th scope="col">Views</th>
-                                <th scope="col">Status</th>
-                                <th scope="col" class="text-right">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($targets as $target)
-                                <tr>
-                                    <td>
-                                        <img src="{{ $target->image_url }}" alt="{{ $target->title }}" class="h-10 w-10 rounded-full object-cover border border-gray-200" style="width: 40px; height: 40px;">
-                                    </td>
-                                    <td>
-                                        <div class="font-medium text-gray-900">{{ $target->title }}</div>
-                                        <div class="text-gray-500 text-xs truncate max-w-xs">{{ $target->description }}</div>
-                                    </td>
-                                    <td>
-                                        @if($target->plant)
-                                            <span class="badge bg-success-subtle text-success">{{ $target->plant->name }}</span>
-                                        @else
-                                            <span class="badge bg-secondary-subtle text-secondary">Unlinked</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $target->views_count }}</td>
-                                    <td>
-                                        @if($target->is_active)
-                                            <span class="badge bg-success-subtle text-success">Active</span>
-                                        @else
-                                            <span class="badge bg-danger-subtle text-danger">Inactive</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-right">
-                                        <div class="hstack gap-3 flex-wrap justify-content-end">
-                                            <a href="{{ route('admin.ar-targets.show', $target) }}" class="link-success fs-15" title="Show"><i class="ri-eye-2-line"></i></a>
-                                            <a href="{{ route('admin.ar-targets.download-qr', $target) }}" class="link-info fs-15" title="Download QR"><i class="ri-qr-code-line"></i></a>
-                                            <a href="{{ route('vision.scan', $target->id) }}" target="_blank" class="link-secondary fs-15" title="Preview"><i class="ri-smartphone-line"></i></a>
-                                            <a href="{{ route('admin.ar-targets.edit', $target) }}" class="link-warning fs-15" title="Edit"><i class="ri-edit-2-line"></i></a>
-                                            <form action="{{ route('admin.ar-targets.destroy', $target) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this item?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="link-danger fs-15 border-0 bg-transparent p-0" title="Delete"><i class="ri-delete-bin-line"></i></button>
-                                            </form>
+                <p class="text-muted mb-4">Total Targets: {{ $targets->total() }}</p>
+
+                <div class="row">
+                    @forelse ($targets as $target)
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card card-height-100 border-0 shadow-lg overflow-hidden position-relative group">
+
+                                <div class="position-absolute top-0 start-0 w-100 h-1 {{ $target->is_active ? 'bg-success' : 'bg-danger' }}"></div>
+
+                                <div class="card-body p-4 text-center">
+                                    <div class="mx-auto mb-4 bg-light rounded-4 p-3 d-inline-block shadow-inner position-relative">
+
+                                        {!! \SimpleSoftwareIO\QrCode\Facades\QrCode::size(140)->color(30, 41, 59)->generate($target->id) !!}
+
+
+                                        <div class="position-absolute top-0 start-100 translate-middle">
+                                            @if($target->is_active)
+                                                <span class="badge rounded-pill bg-success border border-white shadow-sm">Active</span>
+                                            @else
+                                                <span class="badge rounded-pill bg-danger border border-white shadow-sm">Inactive</span>
+                                            @endif
                                         </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center">
-                                        No AR Targets found. <a href="{{ route('admin.ar-targets.create') }}" class="text-primary text-decoration-underline">Create one now</a>.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                    </div>
+
+                                    <h5 class="mb-1 text-truncate">{{ $target->title }}</h5>
+                                    <p class="text-muted text-xs mb-3">{{ $target->plant ? $target->plant->name : 'No Linked Plant' }}</p>
+
+
+                                    <div class="row border-top border-bottom py-2 my-3 g-0 bg-light-subtle rounded">
+                                        <div class="col-6 border-end">
+                                            <div class="p-1">
+                                                <h6 class="mb-0 fs-14">{{ $target->views_count ?? 0 }}</h6>
+                                                <small class="text-muted text-uppercase fs-10">Scans</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="p-1">
+                                                <h6 class="mb-0 fs-14 fw-normal text-truncate px-2">{{ $target->id }}</h6>
+                                                <small class="text-muted text-uppercase fs-10">Target ID</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    @if($target->image_url)
+                                        <div class="mb-3 d-flex justify-content-center">
+                                            <img src="{{ $target->image_url }}" alt="" class="rounded-circle border border-2 border-white shadow-sm" style="width: 32px; height: 32px; object-fit: cover;">
+                                        </div>
+                                    @endif
+
+
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ route('admin.ar-targets.download-qr', $target) }}" class="btn btn-soft-info btn-sm btn-icon waves-effect waves-light" title="Download QR">
+                                            <i class="ri-download-2-line"></i>
+                                        </a>
+                                        <a href="{{ route('vision.scan', $target->id) }}" target="_blank" class="btn btn-soft-primary btn-sm btn-icon waves-effect waves-light" title="Preview">
+                                            <i class="ri-eye-line"></i>
+                                        </a>
+                                        <a href="{{ route('admin.ar-targets.edit', $target) }}" class="btn btn-soft-warning btn-sm btn-icon waves-effect waves-light" title="Edit">
+                                            <i class="ri-edit-line"></i>
+                                        </a>
+                                        <form action="{{ route('admin.ar-targets.destroy', $target) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this target?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-soft-danger btn-sm btn-icon waves-effect waves-light" title="Delete">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-12">
+                            <div class="alert alert-warning text-center">
+                                No AR Targets found.
+                            </div>
+                        </div>
+                    @endforelse
                 </div>
+
                 <div class="mt-4">
                     {{ $targets->links() }}
                 </div>
-            </div><!-- end card-body -->
-        </div><!-- end card -->
-    </div><!-- end col -->
-</div><!-- end row -->
+            </div>
+        </div>
+    </div>
+</div>
+
 @endsection

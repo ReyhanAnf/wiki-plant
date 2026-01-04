@@ -807,7 +807,7 @@
                                                                                 </div>
                                                                                 <div class="flex-grow-1 ms-3">
                                                                                     <h6 class="fs-14 mb-1">
-                                                                                        Kenali Tanaman admin
+                                                                                        WikiPlant admin
                                                                                         dashboard
                                                                                         templates layout
                                                                                         upload</h6>
@@ -1922,7 +1922,7 @@
                                                 <div class="d-flex">
                                                     <div class="flex-grow-1 text-muted overflow-hidden">
                                                         <h5 class="fs-14 text-truncate"><a href="#"
-                                                                class="text-body">Kenali Tanaman Project</a>
+                                                                class="text-body">WikiPlant Project</a>
                                                         </h5>
                                                         <p class="text-muted text-truncate mb-0">Last
                                                             Update : <span class="fw-semibold text-body">11 hr
@@ -2684,7 +2684,7 @@
                                                                 <div class="ms-3 flex-grow-1">
                                                                     <h6 class="fs-15 mb-0"><a
                                                                             href="javascript:void(0);"
-                                                                            class="link-secondary">Kenali Tanaman-logo.png</a>
+                                                                            class="link-secondary">WikiPlant-logo.png</a>
                                                                     </h6>
                                                                 </div>
                                                             </div>

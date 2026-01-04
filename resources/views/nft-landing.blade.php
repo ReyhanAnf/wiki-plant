@@ -846,7 +846,7 @@
                             </div>
                             <div class="mt-4">
                                 <p>Premium Multipurpose Admin & Dashboard Template</p>
-                                <p>You can build any type of web application like eCommerce, CRM, CMS, Project management apps, Admin Panels, etc using Kenali Tanaman.</p>
+                                <p>You can build any type of web application like eCommerce, CRM, CMS, Project management apps, Admin Panels, etc using WikiPlant.</p>
                             </div>
                         </div>
                     </div>
@@ -898,7 +898,7 @@
                                 <script>
                                     document.write(new Date().getFullYear())
 
-                                </script> © Kenali Tanaman - Themesbrand
+                                </script> © WikiPlant - Themesbrand
                             </p>
                         </div>
                     </div>

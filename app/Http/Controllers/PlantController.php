@@ -13,6 +13,19 @@ class PlantController extends Controller
 {
     private function generateQrCode(Plant $plant, $size = 50)
     {
+        // For AR Scanning, we need the ArTarget ID
+        // If the plant has an AR Target, use its ID.
+        // Otherwise, fallback to the plant's public URL (though not scannable by AR Scanner)
+        $targetId = $plant->arTarget?->id;
+
+        if ($targetId) {
+             return (string) QrCode::format('svg')
+                ->size($size)
+                ->errorCorrection('H')
+                ->merge(public_path('img/logo.png'), .3, true)
+                ->generate($targetId);
+        }
+
         return (string) QrCode::format('svg')
             ->size($size)
             ->errorCorrection('H')
@@ -24,7 +37,6 @@ class PlantController extends Controller
     {
         $plant->qr_code_svg = $this->generateQrCode($plant, 50);
         $plant->formatted_planted_at = Carbon::parse($plant->planted_at)->format('d M Y');
-        // Provide URL for the photo if it exists
         if ($plant->photo_path) {
             $plant->photo_url = Storage::url($plant->photo_path);
         }
@@ -34,11 +46,22 @@ class PlantController extends Controller
     public function index(Request $request)
     {
         $searchQuery = $request->input('search');
+        $category = $request->input('category');
+        $careLevel = $request->input('care_level');
 
         $plantsQuery = Plant::query()
             ->when($searchQuery, function ($query, $search) {
-                return $query->where('name', 'like', "%{$search}%")
-                             ->orWhere('species', 'like', "%{$search}%");
+                return $query->where(function($q) use ($search) {
+                     $q->where('name', 'like', "%{$search}%")
+                       ->orWhere('species', 'like', "%{$search}%")
+                       ->orWhere('family', 'like', "%{$search}%");
+                });
+            })
+            ->when($category, function ($query, $cat) {
+                 return $query->where('category', $cat);
+            })
+            ->when($careLevel, function ($query, $level) {
+                 return $query->where('care_level', $level);
             });
 
         $plants = $plantsQuery->with('arTarget')->latest()->paginate(10)->through(function ($plant) {
@@ -50,13 +73,24 @@ class PlantController extends Controller
         $latestPlant = Plant::latest('planted_at')->first();
         $oldestPlant = Plant::oldest('planted_at')->first();
 
+        // Filter Options
+        $categories = Plant::select('category')->distinct()->whereNotNull('category')->pluck('category');
+
         return view('plants.index', compact(
             'plants',
             'totalPlants',
             'latestPlant',
             'oldestPlant',
-            'searchQuery'
+            'searchQuery',
+            'category',
+            'careLevel',
+            'categories'
         ));
+    }
+
+    public function create()
+    {
+        return view('plants.create');
     }
 
     public function store(Request $request)
@@ -64,7 +98,15 @@ class PlantController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'species' => 'nullable|string|max:255',
+            'family' => 'nullable|string|max:255',
+            'origin' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'planted_at' => 'nullable|date',
+            'care_level' => 'required|in:easy,medium,hard',
+            'sunlight' => 'required|in:full_sun,partial_shade,shade',
+            'watering' => 'required|in:frequent,moderate,sparse',
+            'temperature' => 'nullable|string|max:255',
+            'category' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
@@ -82,16 +124,12 @@ class PlantController extends Controller
 
         $plant = Plant::create($data);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Plant added successfully.',
-            'plant' => $this->formatPlantData($plant)
-        ]);
+        return redirect()->route('plants.index')->with('success', 'Plant added successfully.');
     }
 
     public function edit(Plant $plant)
     {
-        return response()->json($plant);
+        return view('plants.edit', compact('plant'));
     }
 
     public function update(Request $request, Plant $plant)
@@ -99,7 +137,15 @@ class PlantController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'species' => 'nullable|string|max:255',
+            'family' => 'nullable|string|max:255',
+            'origin' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'planted_at' => 'nullable|date',
+            'care_level' => 'required|in:easy,medium,hard',
+            'sunlight' => 'required|in:full_sun,partial_shade,shade',
+            'watering' => 'required|in:frequent,moderate,sparse',
+            'temperature' => 'nullable|string|max:255',
+            'category' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
@@ -121,11 +167,7 @@ class PlantController extends Controller
 
         $plant->update($data);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Plant updated successfully.',
-            'plant' => $this->formatPlantData($plant->fresh())
-        ]);
+        return redirect()->route('plants.index')->with('success', 'Plant updated successfully.');
     }
 
     public function destroy(Plant $plant)
@@ -134,6 +176,7 @@ class PlantController extends Controller
         if ($plant->photo_path) {
             Storage::delete($plant->photo_path);
         }
+        $plant->arTarget()->delete();
         $plant->delete();
         return response()->json(['success' => true, 'message' => 'Plant deleted successfully.']);
     }
@@ -163,5 +206,37 @@ class PlantController extends Controller
         // Generate a larger QR code for printing
         $qrCode = $this->generateQrCode($plant, 150);
         return view('plants.print', compact('plant', 'qrCode'));
+    }
+
+    public function downloadQr(Plant $plant)
+    {
+        $qrCode = $this->generateQrCode($plant, 300);
+        $fileName = 'qr-' . \Illuminate\Support\Str::slug($plant->name) . '.svg';
+
+        return response($qrCode)
+            ->header('Content-Type', 'image/svg+xml')
+            ->header('Content-Disposition', 'attachment; filename="' . $fileName . '"');
+    }
+
+    public function publicIndex(Request $request)
+    {
+        $search = $request->input('search');
+
+        $plants = Plant::query()
+            ->when($search, function ($query, $search) {
+                return $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                      ->orWhere('species', 'like', "%{$search}%")
+                      ->orWhere('family', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(12)
+            ->appends(['search' => $search]) // Keep search param in pagination links
+            ->through(function ($plant) {
+                return $this->formatPlantData($plant);
+            });
+
+        return view('plants.public_index', compact('plants', 'search'));
     }
 }

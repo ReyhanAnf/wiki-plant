@@ -29,7 +29,23 @@
                     @if(isset($plantId))
                         <input type="hidden" name="plant_id" value="{{ $plantId }}">
                         <div class="alert alert-info alert-dismissible alert-label-icon label-arrow fade show" role="alert">
-                            <i class="ri-plant-line label-icon"></i><strong>Info</strong> - Creating AR Target for Plant ID: <strong>{{ $plantId }}</strong>
+                            <i class="ri-plant-line label-icon"></i><strong>Info</strong> - Creating AR Target for Plant ID: <strong>{{ $plant->name ?? $plantId }}</strong>
+                        </div>
+                    @else
+                         <div class="mb-3">
+                            <label for="plant_select" class="form-label">Select Plant</label>
+                            <select class="form-select" id="plant_select" name="plant_id">
+                                <option value="">-- Choose Plant to Auto-fill --</option>
+                                @foreach($plants as $p)
+                                    <option value="{{ $p->id }}"
+                                        data-name="{{ $p->name }}"
+                                        data-description="{{ $p->description }}"
+                                        data-image="{{ $p->photo_path ? asset(\Illuminate\Support\Facades\Storage::url($p->photo_path)) : '' }}">
+                                        {{ $p->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="form-text">Selecting a plant will auto-fill the details below.</div>
                         </div>
                     @endif
 
@@ -48,4 +64,22 @@
         </div>
     </div>
 </div>
+@section('script')
+<script>
+    document.getElementById('plant_select')?.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        if (selectedOption.value) {
+            const name = selectedOption.dataset.name;
+            const description = selectedOption.dataset.description;
+            const image = selectedOption.dataset.image;
+
+            document.getElementById('title').value = name || '';
+            document.getElementById('description').value = description || '';
+            if (image) {
+                document.getElementById('image_url').value = image;
+            }
+        }
+    });
+</script>
+@endsection
 @endsection

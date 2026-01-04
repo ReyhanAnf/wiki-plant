@@ -120,7 +120,7 @@
 
                                         <div class="mb-3">
                                             <p class="mb-0 fs-12 text-muted fst-italic">By registering you agree to the
-                                                Kenali Tanaman <a href="#"
+                                                WikiPlant <a href="#"
                                                     class="text-primary text-decoration-underline fst-normal fw-medium">Terms
                                                     of Use</a></p>
                                         </div>
@@ -178,7 +178,7 @@
                         <div class="text-center">
                             <script>
                                 document.write(new Date().getFullYear())
-                            </script> Kenali Tanaman. Crafted with <i
+                            </script> WikiPlant. Crafted with <i
                                     class="mdi mdi-heart text-danger"></i> by Themesbrand</p>
                         </div>
                     </div>

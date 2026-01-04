@@ -4,231 +4,211 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Tanaman: {{ $plant->name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg-color: #ffffff;
-            --border-color: #e2e8f0;
-            --text-color: #334155;
-            --subtle-text-color: #64748b;
-            --highlight-text-color: #0f172a;
-            --primary-color: #10b981;
-            --primary-color-dark: #065f46;
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Outfit', 'sans-serif'],
+                    serif: ['"Playfair Display"', 'serif'],
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f2fcf5',
+                            100: '#e1f8e8',
+                            500: '#22c55e',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
         }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 2rem 1rem;
-            box-sizing: border-box;
-        }
-        .container {
-            width: 100%;
-            max-width: 520px;
-        }
-        .card {
-            background-color: var(--card-bg-color);
-            border-radius: 1rem;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-            overflow: hidden;
-        }
-        .card-photo {
-            height: 240px;
-            width: 100%;
-            object-fit: cover;
-            background-color: #f1f5f9;
-        }
-        .card-body {
-            padding: 2rem;
-        }
-        .card-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        .plant-name {
-            font-size: 2.5rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            color: var(--highlight-text-color);
-            margin: 0;
-        }
-        .plant-species {
-            font-size: 1.25rem;
-            color: var(--subtle-text-color);
-            margin-top: 0.25rem;
-        }
-        .label {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: var(--subtle-text-color);
-            margin-bottom: 0.5rem;
-            text-align: center;
-        }
-        .value {
-            font-size: 1.1rem;
-            color: var(--highlight-text-color);
-            line-height: 1.6;
-        }
-        .divider {
-            border: 0;
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 2rem 0;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-        .info-item { text-align: center; }
-        .sensor-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            text-align: center;
-        }
-        .sensor-item i {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            display: block;
-            color: var(--primary-color);
-        }
-        .card-footer {
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--subtle-text-color);
-        }
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 1.5rem;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 5px;
-            top: 5px;
-            bottom: 5px;
-            width: 2px;
-            background: var(--border-color);
-            border-radius: 2px;
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 1.5rem;
-        }
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-        .timeline-dot {
-            position: absolute;
-            left: -8px;
-            top: 5px;
-            width: 18px;
-            height: 18px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            border: 3px solid var(--card-bg-color);
-        }
-        .timeline-date {
-            font-size: 0.8rem;
-            color: var(--subtle-text-color);
-            margin-bottom: 0.35rem;
-        }
-        .timeline-content {
-            background: #f8fafc;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--border-color);
-        }
-        .timeline-content strong {
-            color: var(--highlight-text-color);
-            font-weight: 600;
-        }
-        .timeline-content p {
-            font-size: 0.9rem;
-            color: var(--text-color);
-            margin: 0.25rem 0 0 0;
-        }
-    </style>
+    </script>
 </head>
-<body>
-    <div class="container">
-        <div class="card">
+<body class="bg-brand-50 min-h-screen text-gray-800 font-sans antialiased">
+
+    <!-- Navigation Back -->
+    <nav class="fixed top-0 w-full z-50 p-4">
+        <div class="max-w-3xl mx-auto">
+            <a href="{{ route('plants.public_index') }}" class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-sm hover:bg-white transition-all text-sm font-medium text-gray-600 hover:text-brand-800">
+                <i class="ri-arrow-left-line"></i> Kembali
+            </a>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto bg-white min-h-screen shadow-2xl relative">
+        <!-- Hero Image -->
+        <div class="relative h-96">
             @if($plant->photo_url)
-                <img src="{{ $plant->photo_url }}" alt="Foto {{ $plant->name }}" class="card-photo">
+                <img src="{{ $plant->photo_url }}" alt="{{ $plant->name }}" class="w-full h-full object-cover">
+            @else
+                <div class="w-full h-full bg-brand-100 flex items-center justify-center text-brand-300">
+                    <i class="ri-image-line text-6xl"></i>
+                </div>
+            @endif
+            <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-8">
+                 <div class="inline-block px-3 py-1 bg-brand-500 text-white text-xs font-bold uppercase tracking-wider rounded-full mb-3 shadow-md">
+                    {{ $plant->category ?? 'Tanaman' }}
+                </div>
+                <h1 class="font-serif text-5xl font-bold text-brand-900 mb-1 leading-tight">{{ $plant->name }}</h1>
+                <p class="text-xl text-gray-600 italic font-medium opacity-90">{{ $plant->species }}</p>
+            </div>
+        </div>
+
+        <div class="px-8 pb-12 space-y-10">
+            <!-- Main Details -->
+            <div class="grid grid-cols-2 gap-6 p-6 bg-brand-50/50 rounded-2xl border border-brand-100">
+                <div>
+                    <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Keluarga (Family)</span>
+                    <span class="text-lg font-semibold text-brand-900">{{ $plant->family ?? '-' }}</span>
+                </div>
+                 <div>
+                    <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Asal (Origin)</span>
+                    <span class="text-lg font-semibold text-brand-900">{{ $plant->origin ?? '-' }}</span>
+                </div>
+                <div>
+                     <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Ditanam Sejak</span>
+                    <span class="text-lg font-semibold text-brand-900">{{ $plant->formatted_planted_at ?? '-' }}</span>
+                </div>
+                 <div>
+                     <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Suhu Ideal</span>
+                    <span class="text-lg font-semibold text-brand-900">{{ $plant->temperature ?? '-' }}</span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-4 flex items-center gap-2">
+                    <i class="ri-book-open-line text-brand-500"></i> Deskripsi
+                </h2>
+                <div class="prose prose-brand max-w-none text-gray-600 leading-relaxed">
+                    <p>{{ $plant->description ?? 'Belum ada deskripsi.' }}</p>
+                </div>
+            </div>
+
+            <!-- Care Requirements -->
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-6 flex items-center gap-2">
+                    <i class="ri-heart-pulse-line text-brand-500"></i> Kebutuhan Perawatan
+                </h2>
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- Sunlight -->
+                     <div class="bg-orange-50 p-4 rounded-2xl text-center border border-orange-100">
+                        <div class="w-10 h-10 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-sun-line text-xl"></i>
+                        </div>
+                        <span class="block text-xs font-bold text-gray-400 uppercase mb-1">Sinar Matahari</span>
+                        <span class="font-semibold text-gray-800 text-sm">
+                            {{ match($plant->sunlight) {
+                                'full_sun' => 'Penuh',
+                                'partial_shade' => 'Parsial',
+                                'shade' => 'Teduh',
+                                default => '-'
+                            } }}
+                        </span>
+                    </div>
+
+                    <!-- Watering -->
+                    <div class="bg-blue-50 p-4 rounded-2xl text-center border border-blue-100">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-drop-line text-xl"></i>
+                        </div>
+                        <span class="block text-xs font-bold text-gray-400 uppercase mb-1">Penyiraman</span>
+                         <span class="font-semibold text-gray-800 text-sm">
+                            {{ match($plant->watering) {
+                                'frequent' => 'Sering',
+                                'moderate' => 'Sedang',
+                                'sparse' => 'Jarang',
+                                default => '-'
+                            } }}
+                        </span>
+                    </div>
+
+                    <!-- Care Level -->
+                    <div class="bg-green-50 p-4 rounded-2xl text-center border border-green-100">
+                        <div class="w-10 h-10 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-plant-line text-xl"></i>
+                        </div>
+                        <span class="block text-xs font-bold text-gray-400 uppercase mb-1">Tingkat Perawatan</span>
+                         <span class="font-semibold text-gray-800 text-sm capitalize">
+                             {{ $plant->care_level ?? '-' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes -->
+            @if($plant->notes)
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-xl">
+                 <h3 class="font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                    <i class="ri-sticky-note-line"></i> Catatan Tambahan
+                </h3>
+                <p class="text-yellow-700 text-sm italic">
+                    "{{ $plant->notes }}"
+                </p>
+            </div>
             @endif
 
-            <div class="card-body">
-                <div class="card-header">
-                    <h1 class="plant-name">{{ $plant->name }}</h1>
-                    @if($plant->species)
-                        <p class="plant-species">{{ $plant->species }}</p>
-                    @endif
+            <!-- Live Sensor Data (Simulated) -->
+            <div>
+                 <h2 class="font-serif text-2xl font-bold text-brand-900 mb-6 flex items-center gap-2">
+                    <i class="ri-dashboard-line text-brand-500"></i> Kondisi Saat Ini (Live)
+                </h2>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-lg shadow-gray-100/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-2xl">
+                             <i class="ri-temp-hot-line"></i>
+                        </div>
+                        <div>
+                             <span class="block text-xs text-gray-400 uppercase font-bold">Suhu Lingkungan</span>
+                             <span class="text-2xl font-bold text-gray-800">{{ $dummyData['temperature'] }}°C</span>
+                        </div>
+                    </div>
+                     <div class="p-6 rounded-2xl bg-white border border-gray-100 shadow-lg shadow-gray-100/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-2xl">
+                             <i class="ri-contrast-drop-line"></i>
+                        </div>
+                        <div>
+                             <span class="block text-xs text-gray-400 uppercase font-bold">Kelembaban Tanah</span>
+                             <span class="text-2xl font-bold text-gray-800">{{ $dummyData['humidity'] }}%</span>
+                        </div>
+                    </div>
                 </div>
+            </div>
 
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="label">Tanggal Ditanam</span>
-                        <p class="value">{{ $plant->formatted_planted_at }}</p>
+            <!-- Plant Logs (Timeline) -->
+            @if($plant->plantLogs->isNotEmpty())
+            <div>
+                <h2 class="font-serif text-2xl font-bold text-brand-900 mb-6 flex items-center gap-2">
+                    <i class="ri-history-line text-brand-500"></i> Riwayat Aktivitas
+                </h2>
+                <div class="relative pl-4 border-l-2 border-brand-100 space-y-8">
+                     @foreach($plant->plantLogs as $log)
+                    <div class="relative">
+                        <div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-white border-4 border-brand-500"></div>
+                        <div class="text-xs text-brand-600 font-bold uppercase mb-1 tracking-wider">{{ $log->created_at->translatedFormat('d F Y, H:i') }}</div>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">{{ $log->activity_type }}</h4>
+                         @if($log->description)
+                        <p class="text-gray-600 text-sm bg-gray-50 p-3 rounded-lg border border-gray-100 inline-block">
+                             {{ $log->description }}
+                        </p>
+                        @endif
                     </div>
+                    @endforeach
                 </div>
-                
-                <hr class="divider">
-                
-                <div>
-                    <span class="label">Kondisi Saat Ini (Simulasi)</span>
-                    <div class="sensor-grid mt-3">
-                        <div class="sensor-item">
-                            <i class="ri-temp-hot-line"></i>
-                            <span class="value">{{ $dummyData['temperature'] }}°C</span>
-                        </div>
-                        <div class="sensor-item">
-                            <i class="ri-water-flash-line"></i>
-                            <span class="value">{{ $dummyData['humidity'] }}%</span>
-                        </div>
-                    </div>
-                </div>
+            </div>
+            @endif
 
-                @if($plant->plantLogs->isNotEmpty())
-                <hr class="divider">
-                <div>
-                    <span class="label">Riwayat Perawatan</span>
-                    <div class="timeline mt-4">
-                        @foreach($plant->plantLogs as $log)
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">{{ $log->created_at->translatedFormat('d M Y, H:i') }} ({{ $log->created_at->diffForHumans() }})</div>
-                            <div class="timeline-content">
-                                <strong>{{ $log->activity_type }}</strong>
-                                @if($log->description)
-                                    <p>{{ $log->description }}</p>
-                                @endif
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-                
-                <div class="card-footer">
-                    Plant ID: {{ $plant->id }} &bull; Kenali Tanaman
-                </div>
+            <div class="pt-8 border-t border-gray-100 text-center text-gray-400 text-sm">
+                ID Tanaman: #{{ $plant->id }} &bull; WikiPlant System
             </div>
         </div>
     </div>

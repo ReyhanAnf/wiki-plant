@@ -108,14 +108,14 @@
                     <div class="tab-content text-muted">
                         <div class="tab-pane active" id="all" role="tabpanel">
                             <div class="pb-3">
-                                <h5 class="mb-1"><a href="javascript:void(0);">Kenali Tanaman - Responsive Bootstrap 5
+                                <h5 class="mb-1"><a href="javascript:void(0);">WikiPlant - Responsive Bootstrap 5
                                         Admin Dashboard</a></h5>
                                 <p class="text-success mb-2">https://themesbrand.com/kenalitanaman/index.html</p>
-                                <p class="text-muted mb-2">Kenali Tanaman admin is super flexible, powerful, clean, modern &
+                                <p class="text-muted mb-2">WikiPlant admin is super flexible, powerful, clean, modern &
                                     responsive admin template based on <span class="fw-semibold">bootstrap 5</span>
                                     stable with unlimited possibilities. You can simply change to any layout or mode by
                                     changing a couple of lines of code. You can start small and large projects or update
-                                    design in your existing project using Kenali Tanaman it is very quick and easy as it is
+                                    design in your existing project using WikiPlant it is very quick and easy as it is
                                     beautiful, adroit, and delivers the ultimate user experience.</p>
                                 <ul class="list-inline d-flex align-items-center g-3 text-muted fs-14 mb-0">
                                     <li class="list-inline-item me-3"><i class="ri-thumb-up-line align-middle me-1"></i>10
@@ -1177,7 +1177,7 @@
                                 <div class="col-lg-12 video-list">
                                     <div class="list-element">
                                         <h5 class="mb-1"><a href="javascript:void(0);">Admin dashboard templates
-                                                - Material Design for Kenali Tanaman</a></h5>
+                                                - Material Design for WikiPlant</a></h5>
                                         <p class="text-success">https://themesbrand.com/kenalitanaman/index.html</p>
                                         <div class="d-flex flex-column flex-sm-row">
                                             <div class="flex-shrink-0">
@@ -1185,11 +1185,11 @@
                                                     title="YouTube video" allowfullscreen class="rounded"></iframe>
                                             </div>
                                             <div class="flex-grow-1 ms-sm-3 mt-2 mt-sm-0">
-                                                <p class="text-muted mb-0">Kenali Tanaman admin is super flexible, powerful, clean,
+                                                <p class="text-muted mb-0">WikiPlant admin is super flexible, powerful, clean,
                                                     modern & responsive admin template based on <b>bootstrap 5</b> stable
                                                     with unlimited possibilities. You can simply change to any layout or
                                                     mode by changing a couple of lines of code. You can start small and
-                                                    large projects or update design in your existing project using Kenali Tanaman it
+                                                    large projects or update design in your existing project using WikiPlant it
                                                     is very quick and easy as it is beautiful, adroit, and delivers the
                                                     ultimate user experience.</p>
                                                 <div class="border border-dashed mb-1 mt-3"></div>
@@ -1225,11 +1225,11 @@
                                                     title="YouTube video" allowfullscreen class="rounded"></iframe>
                                             </div>
                                             <div class="flex-grow-1 ms-sm-3 mt-2 mt-sm-0">
-                                                <p class="text-muted mb-0">Kenali Tanaman admin is super flexible, powerful, clean,
+                                                <p class="text-muted mb-0">WikiPlant admin is super flexible, powerful, clean,
                                                     modern & responsive admin template based on <b>bootstrap 5</b> stable
                                                     with unlimited possibilities. You can simply change to any layout or
                                                     mode by changing a couple of lines of code. You can start small and
-                                                    large projects or update design in your existing project using Kenali Tanaman it
+                                                    large projects or update design in your existing project using WikiPlant it
                                                     is very quick and easy as it is beautiful, adroit, and delivers the
                                                     ultimate user experience.</p>
                                                 <div class="border border-dashed mb-1 mt-3"></div>
@@ -1256,7 +1256,7 @@
                                     <!--end list-element-->
 
                                     <div class="list-element mt-4">
-                                        <h5 class="mb-1"><a href="javascript:void(0);">Kenali Tanaman - The Most Popular
+                                        <h5 class="mb-1"><a href="javascript:void(0);">WikiPlant - The Most Popular
                                                 Bootstrap 5 HTML, Angular & React Js Admin</a></h5>
                                         <p class="text-success">https://themesbrand.com/kenalitanaman/index.html</p>
                                         <div class="d-flex flex-column flex-sm-row">
@@ -1265,11 +1265,11 @@
                                                     title="YouTube video" allowfullscreen class="rounded"></iframe>
                                             </div>
                                             <div class="flex-grow-1 ms-sm-3 mt-2 mt-sm-0">
-                                                <p class="text-muted mb-0">Kenali Tanaman admin is super flexible, powerful, clean,
+                                                <p class="text-muted mb-0">WikiPlant admin is super flexible, powerful, clean,
                                                     modern & responsive admin template based on <b>bootstrap 5</b> stable
                                                     with unlimited possibilities. You can simply change to any layout or
                                                     mode by changing a couple of lines of code. You can start small and
-                                                    large projects or update design in your existing project using Kenali Tanaman it
+                                                    large projects or update design in your existing project using WikiPlant it
                                                     is very quick and easy as it is beautiful, adroit, and delivers the
                                                     ultimate user experience.</p>
                                                 <div class="border border-dashed mb-1 mt-3"></div>
@@ -1296,7 +1296,7 @@
                                     <!--end list-element-->
 
                                     <div class="list-element mt-4">
-                                        <h5 class="mb-1"><a href="javascript:void(0);">Kenali Tanaman Admin Dashboard
+                                        <h5 class="mb-1"><a href="javascript:void(0);">WikiPlant Admin Dashboard
                                                 (website analytics) with Bootstrap 5</a></h5>
                                         <p class="text-success">https://themesbrand.com/kenalitanaman/index.html</p>
                                         <div class="d-flex flex-column flex-sm-row">
@@ -1305,11 +1305,11 @@
                                                     title="YouTube video" allowfullscreen class="rounded"></iframe>
                                             </div>
                                             <div class="flex-grow-1 ms-sm-3 mt-2 mt-sm-0">
-                                                <p class="text-muted mb-0">Kenali Tanaman admin is super flexible, powerful, clean,
+                                                <p class="text-muted mb-0">WikiPlant admin is super flexible, powerful, clean,
                                                     modern & responsive admin template based on <b>bootstrap 5</b> stable
                                                     with unlimited possibilities. You can simply change to any layout or
                                                     mode by changing a couple of lines of code. You can start small and
-                                                    large projects or update design in your existing project using Kenali Tanaman it
+                                                    large projects or update design in your existing project using WikiPlant it
                                                     is very quick and easy as it is beautiful, adroit, and delivers the
                                                     ultimate user experience.</p>
                                                 <div class="border border-dashed mb-1 mt-3"></div>
@@ -1345,11 +1345,11 @@
                                                     title="YouTube video" allowfullscreen class="rounded"></iframe>
                                             </div>
                                             <div class="flex-grow-1 ms-sm-3 mt-2 mt-sm-0">
-                                                <p class="text-muted mb-0">Kenali Tanaman admin is super flexible, powerful, clean,
+                                                <p class="text-muted mb-0">WikiPlant admin is super flexible, powerful, clean,
                                                     modern & responsive admin template based on <b>bootstrap 5</b> stable
                                                     with unlimited possibilities. You can simply change to any layout or
                                                     mode by changing a couple of lines of code. You can start small and
-                                                    large projects or update design in your existing project using Kenali Tanaman it
+                                                    large projects or update design in your existing project using WikiPlant it
                                                     is very quick and easy as it is beautiful, adroit, and delivers the
                                                     ultimate user experience.</p>
                                                 <div class="border border-dashed mb-1 mt-3"></div>

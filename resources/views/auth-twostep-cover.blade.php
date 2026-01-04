@@ -163,7 +163,7 @@
                             <p class="mb-0">&copy;
                                 <script>
                                     document.write(new Date().getFullYear())
-                                </script> Kenali Tanaman. Crafted with <i class="mdi mdi-heart text-danger"></i> by
+                                </script> WikiPlant. Crafted with <i class="mdi mdi-heart text-danger"></i> by
                                 Themesbrand
                             </p>
                         </div>

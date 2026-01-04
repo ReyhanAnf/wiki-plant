@@ -11,7 +11,7 @@
 @section('content')
     @component('components.breadcrumb')
         @slot('li_1')
-            Kenali Tanaman
+            WikiPlant
         @endslot
         @slot('title')
             Widgets

@@ -1,23 +1,28 @@
-<!-- ========== App Menu ========== -->
 <div class="app-menu navbar-menu">
-    <!-- LOGO -->
+
     <div class="navbar-brand-box">
         <!-- Dark Logo-->
-        <a href="index" class="logo logo-dark">
+        <a href="{{ route('home') }}" class="logo logo-dark">
             <span class="logo-sm">
-                <img src="{{ URL::asset('build/images/logo-sm.png') }}" alt="" height="22">
+                <img src="{{ asset('img/logo.png') }}" alt="" height="22">
             </span>
             <span class="logo-lg">
-                <img src="{{ URL::asset('build/images/logo-dark.png') }}" alt="" height="17">
+                <span class="d-flex align-items-center gap-2 justify-content-center py-4">
+                    <img src="{{ asset('img/logo.png') }}" alt="" height="24">
+                    <h4 class="mb-0 fw-bold text-dark">WikiPlant</h4>
+                </span>
             </span>
         </a>
         <!-- Light Logo-->
-        <a href="index" class="logo logo-light">
+        <a href="{{ route('home') }}" class="logo logo-light">
             <span class="logo-sm">
-                <img src="{{ URL::asset('build/images/logo-sm.png') }}" alt="" height="22">
+                <img src="{{ asset('img/logo.png') }}" alt="" height="22">
             </span>
             <span class="logo-lg">
-                <img src="{{ URL::asset('build/images/logo-light.png') }}" alt="" height="17">
+                <span class="d-flex align-items-center gap-2 justify-content-center py-4">
+                    <img src="{{ asset('img/logo.png') }}" alt="" height="24">
+                    <h4 class="mb-0 fw-bold text-white">WikiPlant</h4>
+                </span>
             </span>
         </a>
         <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover" id="vertical-hover">
@@ -31,11 +36,32 @@
             <div id="two-column-menu">
             </div>
             <ul class="navbar-nav" id="navbar-nav">
-                <li class="menu-title"><span>Menu</span></li>
+                <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ Request::routeIs('garden.index') ? 'active' : '' }}" href="{{ route('garden.index') }}">
+                        <i class="ri-plant-line"></i> <span>Kebun Saya</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ Request::routeIs('garden.history') ? 'active' : '' }}" href="{{ route('garden.history') }}">
+                        <i class="ri-history-line"></i> <span>Riwayat Perawatan</span>
+                    </a>
+                </li>
+
+                @if(auth()->user()->is_admin)
+                <li class="menu-title"><span data-key="t-admin">Admin</span></li>
 
                 <li class="nav-item">
                     <a class="nav-link menu-link {{ Request::routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                        <i class="ri-dashboard-2-line"></i> <span>Dashboard</span>
+                        <i class="ri-dashboard-2-line"></i> <span data-key="t-dashboards">Dashboards</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ Request::routeIs('admin.farmers*') ? 'active' : '' }}" href="{{ route('admin.farmers.index') }}">
+                        <i class="ri-group-line"></i> <span>Manajemen Petani</span>
                     </a>
                 </li>
 
@@ -46,22 +72,22 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link menu-link {{ Request::routeIs('admin.plant-logs*') ? 'active' : '' }}" href="{{ route('admin.plant-logs.index') }}">
-                        <i class="ri-file-list-3-line"></i> <span>Riwayat Perawatan</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
                     <a class="nav-link menu-link {{ Request::routeIs('admin.ar-targets*') ? 'active' : '' }}" href="{{ route('admin.ar-targets.index') }}">
                         <i class="ri-camera-lens-line"></i> <span>Manajemen AR Target</span>
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link menu-link {{ Request::routeIs('admin.plant-logs*') ? 'active' : '' }}" href="{{ route('admin.plant-logs.index') }}">
+                        <i class="ri-file-list-3-line"></i> <span>Log Perawatan (Admin)</span>
+                    </a>
+                </li>
+                @endif
             </ul>
         </div>
-        <!-- Sidebar -->
     </div>
+
     <div class="sidebar-background"></div>
 </div>
-<!-- Left Sidebar End -->
-<!-- Vertical Overlay-->
 <div class="vertical-overlay"></div>
+

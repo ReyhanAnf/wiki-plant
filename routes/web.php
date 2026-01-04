@@ -3,59 +3,64 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\PlantController;
-use App\Http\Controllers\VisionController; // Add this import
-use App\Http\Controllers\Admin\ArTargetController; // Add this import
+use App\Http\Controllers\VisionController;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PlantLogController;
+use App\Http\Controllers\Verified\GardenController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\PlantLogController;
+use App\Http\Controllers\Admin\ArTargetController;
+use App\Http\Controllers\Admin\FarmerController;
+use App\Http\Controllers\Admin\CareInstructionController;
+use App\Http\Controllers\Admin\PlantLogController as AdminPlantLogController;
 
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
-// All Authentication Routes (login, register, etc.)
 Auth::routes();
 
-// Public Plant Scan Page (No Auth Needed)
+Route::get('/', [LandingController::class, 'index'])->name('home');
+
+Route::get('scan', [VisionController::class, 'index'])->name('vision.index');
+Route::get('api/scan/{id}', [VisionController::class, 'scan']);
+Route::get('api/scan/plant/{id}', [VisionController::class, 'scanPlant'])->name('vision.scan');
 Route::get('/scan/{plant}', [PlantController::class, 'showPublic'])->name('plants.public');
+Route::get('/tanaman', [PlantController::class, 'publicIndex'])->name('plants.public_index');
 
-// Main application routes that require login
 Route::middleware(['auth'])->group(function () {
-    // The main entry point for logged-in users could still be dashboard or plants index.
-    // Let's keep the explicit routes but remove the closure that redirects '/'
-
-    // Plant Management CRUD routes
-    Route::resource('plants', PlantController::class)->except(['show']); // 'show' is handled by modal/public page
-
-    // Print Route
+    Route::resource('plants', PlantController::class)->except(['show']);
     Route::get('/plants/{plant}/print', [PlantController::class, 'print'])->name('plants.print');
+    Route::get('plants/{plant}/download-qr', [PlantController::class, 'downloadQr'])->name('plants.download-qr');
+    Route::post('/plant-logs', [PlantLogController::class, 'store'])->name('plant-logs.store');
 
-    Route::post('/plant-logs', [\App\Http\Controllers\PlantLogController::class, 'store'])->name('plant-logs.store');
+    Route::prefix('garden')->name('garden.')->group(function () {
+        Route::get('/', [GardenController::class, 'index'])->name('index');
+        Route::get('/print-all', [GardenController::class, 'printAllQr'])->name('print-all');
+        Route::post('/adopt', [GardenController::class, 'adopt'])->name('adopt');
+        Route::post('/care', [GardenController::class, 'logCare'])->name('care.log');
+        Route::get('/history', [GardenController::class, 'history'])->name('history');
+        Route::delete('/{userPlant}', [GardenController::class, 'destroy'])->name('destroy');
+        Route::get('/{userPlant}', [GardenController::class, 'show'])->name('show');
+    });
+
+    Route::prefix('profile')->name('profile.')->group(function () {
+        Route::get('/', [ProfileController::class, 'edit'])->name('edit');
+        Route::post('/', [ProfileController::class, 'update'])->name('update');
+        Route::post('/password', [ProfileController::class, 'updatePassword'])->name('password');
+    });
 });
 
-// Public Landing Page
-Route::get('/', [\App\Http\Controllers\LandingController::class, 'index'])->name('root');
-
-// VisionMode Frontend Route - Scan Page
-Route::get('/scan', [VisionController::class, 'index'])->name('vision.index');
-
-// API Route for scanner
-Route::get('/api/scan/{id}', [VisionController::class, 'scan'])->name('vision.scan');
-
-// Admin CRUD Routes for AR Targets
 Route::prefix('admin')->name('admin.')->group(function () {
-    // Anda mungkin perlu menambahkan middleware 'auth' atau middleware admin Anda di sini
-    Route::get('ar-targets/{ar_target}/qr', [ArTargetController::class, 'downloadQr'])->name('ar-targets.download-qr');
-    Route::resource('ar-targets', ArTargetController::class);
-
-    // Dashboard & Logs
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('plant-logs', PlantLogController::class)->only(['index']);
+    Route::resource('plant-logs', AdminPlantLogController::class);
+
+    Route::resource('ar-targets', ArTargetController::class);
+    Route::get('ar-targets/{arTarget}/download-qr', [ArTargetController::class, 'downloadQr'])->name('ar-targets.download-qr');
+
+    Route::resource('farmers', FarmerController::class);
+
+    Route::prefix('plants/{plant}/care')->name('plants.care.')->group(function () {
+        Route::get('/', [CareInstructionController::class, 'index'])->name('index');
+        Route::post('/', [CareInstructionController::class, 'store'])->name('store');
+        Route::get('/{careInstruction}/edit', [CareInstructionController::class, 'edit'])->name('edit');
+        Route::put('/{careInstruction}', [CareInstructionController::class, 'update'])->name('update');
+        Route::delete('/{careInstruction}', [CareInstructionController::class, 'destroy'])->name('destroy');
+    });
 });

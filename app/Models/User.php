@@ -42,4 +42,11 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+    /**
+     * Get the plants adopted by the user.
+     */
+    public function userPlants()
+    {
+        return $this->hasMany(UserPlant::class);
+    }
 }

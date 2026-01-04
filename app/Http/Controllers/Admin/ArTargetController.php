@@ -20,13 +20,45 @@ class ArTargetController extends Controller
     public function create(Request $request)
     {
         $plantId = $request->query('plant_id');
-        return view('admin.ar_targets.create', compact('plantId'));
+        $target = new ArTarget();
+
+        // If creating for a specific plant
+        if ($plantId) {
+            $plant = \App\Models\Plant::find($plantId);
+            if ($plant) {
+                // Check if already has AR
+                if ($plant->arTarget) {
+                    return redirect()->route('admin.ar-targets.edit', $plant->arTarget->id)
+                        ->with('warning', 'This plant already has an AR Target. You are now editing it.');
+                }
+
+                // Pre-fill data
+                $target->plant_id = $plant->id;
+                $target->title = $plant->name;
+                $target->description = $plant->description;
+                // Assuming photo_path is stored relative, we make it absolute if needed, or just null if not compatible
+                // ArTarget expects absolute URL usually? The seeder uses full URLs.
+                // But Plant stores relative path 'plants/xyz.jpg'.
+                // Ideally we use Storage::url() in the view, but here we are prefilling a text input.
+                // Let's leave image blank or try to construct it if it's a URL field.
+                // Since the input type='url', a local path won't work unless it's full domain.
+                // Use asset() or Storage::url() with app url.
+                if ($plant->photo_path) {
+                     $target->image_url = asset(\Illuminate\Support\Facades\Storage::url($plant->photo_path));
+                }
+            }
+        }
+
+        // Only show plants that don't have an AR target yet
+        $plants = \App\Models\Plant::doesntHave('arTarget')->orderBy('name')->get();
+
+        return view('admin.ar_targets.create', compact('plantId', 'plants', 'target'));
     }
 
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'plant_id' => 'nullable|exists:plants,id',
+            'plant_id' => 'nullable|exists:plants,id|unique:ar_targets,plant_id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'image_url' => 'nullable|url',

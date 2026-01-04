@@ -190,7 +190,7 @@ userIdx: {}
                             </tr>
                             <tr>
                                 <td class="fw-medium">Project</td>
-                                <td>Kenali Tanaman - Admin Dashboard</td>
+                                <td>WikiPlant - Admin Dashboard</td>
                             </tr>
                             <tr>
                                 <td class="fw-medium">Assigned To:</td>
@@ -271,7 +271,7 @@ userIdx: {}
                         </div>
                     </div>
                     <div class="flex-grow-1 ms-3">
-                        <h6 class="mb-1"><a href="javascript:void(0);" class="link-secondary">Kenali Tanaman-admin.zip</a></h6>
+                        <h6 class="mb-1"><a href="javascript:void(0);" class="link-secondary">WikiPlant-admin.zip</a></h6>
                         <small class="text-muted">3.2 MB</small>
                     </div>
                     <div class="hstack gap-3 fs-16">
@@ -286,7 +286,7 @@ userIdx: {}
                         </div>
                     </div>
                     <div class="flex-grow-1 ms-3">
-                        <h6 class="mb-1"><a href="javascript:void(0);" class="link-secondary">Kenali Tanaman-admin.ppt</a></h6>
+                        <h6 class="mb-1"><a href="javascript:void(0);" class="link-secondary">WikiPlant-admin.ppt</a></h6>
                         <small class="text-muted">4.5 MB</small>
                     </div>
                     <div class="hstack gap-3 fs-16">
